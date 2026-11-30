@@ -1,0 +1,38 @@
+{
+  "contract_version": "1.0.0",
+  "contract_status": "specification_only",
+  "repository": "DreamCo-Technologies/dreamco-language-labs",
+  "coordinator": "DreamCo-Technologies/Dreamcobots",
+  "capability_id": "language.parser_analysis",
+  "discovery": {
+    "mode": "read_only_manifest",
+    "code_execution_during_discovery": false
+  },
+  "invocation": {
+    "adapter_required": true,
+    "executable_adapter_available": false,
+    "approval": "explicit_per_invocation",
+    "input_output": "Language request: allowlisted language identifier and bounded source text; response: parse/analysis result and supported-feature report."
+  },
+  "safety": {
+    "policy": "Static parsing only; no arbitrary evaluation, shell execution, package install or code execution.",
+    "credentials": "none_by_default",
+    "network_access": "deny_by_default",
+    "hardware_access": "deny_by_default",
+    "production_writes": "deny_by_default"
+  },
+  "errors": [
+    "INVALID_REQUEST",
+    "CAPABILITY_UNAVAILABLE",
+    "APPROVAL_REQUIRED",
+    "TIMEOUT",
+    "EXECUTION_FAILED"
+  ],
+  "evidence_required": [
+    "unit_tests",
+    "integration_contract_tests",
+    "security_checks",
+    "immutable_commit_sha"
+  ],
+  "readiness": "review_pending"
+}
