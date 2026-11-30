@@ -1,0 +1,5 @@
+[project]
+name = "dreamco-language-labs"
+version = "0.1.0"
+description = "Safe expression language experiments"
+requires-python = ">=3.10"
