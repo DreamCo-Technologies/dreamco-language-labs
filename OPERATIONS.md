@@ -7,3 +7,8 @@ Buddy discovers this repository through dreamco-repo.json and a reviewed adapter
 Local tests: PYTHONPATH=src python -m unittest discover -s tests -v
 
 Release only after CI passes, API contracts are reviewed, and the central registry pins the approved commit SHA.
+
+
+## Buddy capability manifest
+
+`.dreamco/capability.json` declares a restricted arithmetic evaluator only. It does not execute arbitrary Python, import modules, access attributes, read files, or run shell commands.

@@ -8,7 +8,7 @@
   "readiness": "review_pending",
   "entrypoint": "src/dreamco_language_labs/interpreter.py",
   "capability_ids": [
-    "language.python.safe_expression_eval"
+    "dreamco.language_labs"
   ],
   "planned_scope": "Global programming language catalog; compilers; frameworks; benchmarks; language recommendations.",
   "implemented_capabilities": [
