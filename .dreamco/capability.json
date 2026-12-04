@@ -1,0 +1,56 @@
+{
+  "schema": "dreamco.specialist_capability_manifest.v1",
+  "manifest_version": "1.0.0",
+  "repository": "DreamCo-Technologies/dreamco-language-labs",
+  "name": "dreamco-language-labs",
+  "capability_id": "dreamco.language_labs",
+  "domain": "language_tooling",
+  "summary": "Restricted arithmetic expression evaluator using a Python AST allowlist; no arbitrary code execution, imports, attribute access, or filesystem access.",
+  "status": "implemented",
+  "implementation_status": "implemented_unverified",
+  "integration": {
+    "orchestrator": "DreamCo-Technologies/Dreamcobots",
+    "orchestrator_component": "Buddy OS / CommandCore",
+    "orchestration_owner": "Dreamcobots",
+    "local_orchestration": false,
+    "routing_contract": "dreamco.specialist_task.v1",
+    "result_contract": "dreamco.specialist_result.v1",
+    "contract_status": "pending",
+    "entrypoints": [
+      "src/dreamco_language_labs/interpreter.py"
+    ],
+    "supported_operations": [
+      "restricted_arithmetic_parser",
+      "ast_allowlist_evaluator"
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "dreamco.language_labs",
+      "description": "Restricted arithmetic parser; AST allowlist evaluator",
+      "status": "implemented",
+      "evidence_refs": [
+        "src/dreamco_language_labs/interpreter.py",
+        "tests/test_interpreter.py",
+        "tests/test_recommend.py"
+      ]
+    }
+  ],
+  "security": {
+    "data_classification": "unclassified_until_review",
+    "policy_check_required": true,
+    "secrets": "never_commit_or_return_to_orchestrator",
+    "external_side_effects": "disabled_until_explicit_approval",
+    "paid_execution": "disabled_without_per_request_approval"
+  },
+  "verification": {
+    "runtime_verified": false,
+    "tests": [
+      "tests/test_interpreter.py",
+      "tests/test_recommend.py"
+    ],
+    "benchmarks": [],
+    "last_verified_commit": null
+  },
+  "notes": "Local restricted arithmetic parser and unit tests are present in the implementation PR. It accepts only a small numeric AST allowlist and is not a general-purpose code interpreter or sandbox. Central Buddy dispatch remains pending."
+}
