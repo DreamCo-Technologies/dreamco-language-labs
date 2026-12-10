@@ -1,0 +1,20 @@
+{
+  "schema": "dreamco.arena_submission.v1",
+  "challenge_id": "RE-BIN-001",
+  "language": "python",
+  "entrypoint": "main.py",
+  "build_command": "python3 -m py_compile main.py",
+  "run_command": "python3 main.py",
+  "stdin": "one hex-encoded six-byte frame, optional surrounding whitespace",
+  "stdout": "one JSON object with magic, division_id, status, payload_len",
+  "expected_output": {
+    "magic": "DC",
+    "division_id": 18,
+    "status": 1,
+    "payload_len": 256
+  },
+  "deterministic": true,
+  "network_required": false,
+  "provenance": "repository-authored baseline implementation",
+  "review_status": "pending"
+}
