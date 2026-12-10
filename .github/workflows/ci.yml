@@ -22,5 +22,32 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install --no-deps .
       - run: python -m unittest discover -s tests -v
+      - name: Validate arena submission manifests
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          language = "python"
+          extension = "py"
+          expected = {
+              "re-bin-001": {"magic": "DC", "division_id": 18, "status": 1, "payload_len": 256},
+              "vc-index-001": [
+                  {"id": "alpha", "score": 1.0}, {"id": "gamma", "score": 0.6},
+                  {"id": "beta", "score": 0.0}, {"id": "zero", "score": 0.0},
+              ],
+          }
+          for challenge, output in expected.items():
+              directory = Path("arena/submissions") / challenge
+              manifest = json.loads((directory / "submission.json").read_text())
+              assert manifest["schema"] == "dreamco.arena_submission.v1"
+              assert manifest["challenge_id"] == challenge.upper().replace("-", "-")
+              assert manifest["language"] == language
+              assert manifest["entrypoint"] == f"main.{extension}"
+              assert manifest["expected_output"] == output
+              assert manifest["network_required"] is False and manifest["deterministic"] is True
+              assert (directory / manifest["entrypoint"]).is_file()
+          PY
+      - name: Compile arena Python fixtures without executing them
+        run: python -m py_compile arena/submissions/re-bin-001/main.py arena/submissions/vc-index-001/main.py
         env:
           PYTHONPATH: src
