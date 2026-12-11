@@ -1,0 +1,297 @@
+{
+  "schema": "dreamco.language_catalog.v1",
+  "languages": [
+    {
+      "name": "Python",
+      "paradigm": [
+        "general-purpose",
+        "data-science",
+        "automation"
+      ],
+      "strengths": [
+        "rapid-development",
+        "machine-learning",
+        "scripting"
+      ],
+      "frameworks": [
+        "FastAPI",
+        "Django",
+        "PyTorch"
+      ],
+      "use_cases": [
+        "ai",
+        "data",
+        "automation",
+        "web"
+      ]
+    },
+    {
+      "name": "Rust",
+      "paradigm": [
+        "systems",
+        "memory-safe"
+      ],
+      "strengths": [
+        "performance",
+        "memory-safety",
+        "concurrency"
+      ],
+      "frameworks": [
+        "Tokio",
+        "Axum",
+        "Wasm"
+      ],
+      "use_cases": [
+        "systems",
+        "runtime",
+        "wasm",
+        "performance"
+      ]
+    },
+    {
+      "name": "Go",
+      "paradigm": [
+        "systems",
+        "cloud"
+      ],
+      "strengths": [
+        "concurrency",
+        "simple-deployment",
+        "network-services"
+      ],
+      "frameworks": [
+        "net/http",
+        "gRPC",
+        "Gin"
+      ],
+      "use_cases": [
+        "cloud",
+        "microservices",
+        "api"
+      ]
+    },
+    {
+      "name": "Swift",
+      "paradigm": [
+        "native-mobile",
+        "systems"
+      ],
+      "strengths": [
+        "apple-platforms",
+        "performance",
+        "safety"
+      ],
+      "frameworks": [
+        "SwiftUI",
+        "Core ML",
+        "Metal"
+      ],
+      "use_cases": [
+        "ios",
+        "macos",
+        "apple",
+        "gpu"
+      ]
+    },
+    {
+      "name": "Kotlin",
+      "paradigm": [
+        "mobile",
+        "general-purpose"
+      ],
+      "strengths": [
+        "android",
+        "null-safety",
+        "coroutines"
+      ],
+      "frameworks": [
+        "Jetpack Compose",
+        "Ktor"
+      ],
+      "use_cases": [
+        "android",
+        "mobile"
+      ]
+    },
+    {
+      "name": "C",
+      "paradigm": [
+        "embedded",
+        "systems"
+      ],
+      "strengths": [
+        "small-footprint",
+        "hardware-control",
+        "determinism"
+      ],
+      "frameworks": [
+        "CMSIS",
+        "FreeRTOS"
+      ],
+      "use_cases": [
+        "embedded",
+        "firmware",
+        "realtime"
+      ]
+    },
+    {
+      "name": "C++",
+      "paradigm": [
+        "systems",
+        "graphics",
+        "inference"
+      ],
+      "strengths": [
+        "performance",
+        "hardware-access",
+        "ecosystem"
+      ],
+      "frameworks": [
+        "CMake",
+        "CUDA",
+        "OpenCV"
+      ],
+      "use_cases": [
+        "inference",
+        "graphics",
+        "game",
+        "gpu"
+      ]
+    },
+    {
+      "name": "SQL",
+      "paradigm": [
+        "query"
+      ],
+      "strengths": [
+        "relational-data",
+        "analytics",
+        "declarative"
+      ],
+      "frameworks": [
+        "PostgreSQL",
+        "DuckDB",
+        "SQLite"
+      ],
+      "use_cases": [
+        "data",
+        "analytics",
+        "database"
+      ]
+    },
+    {
+      "name": "R",
+      "paradigm": [
+        "statistics"
+      ],
+      "strengths": [
+        "statistical-modeling",
+        "visualization"
+      ],
+      "frameworks": [
+        "tidyverse",
+        "Shiny"
+      ],
+      "use_cases": [
+        "statistics",
+        "data-science"
+      ]
+    },
+    {
+      "name": "Julia",
+      "paradigm": [
+        "scientific-computing"
+      ],
+      "strengths": [
+        "numerical-performance",
+        "scientific-modeling"
+      ],
+      "frameworks": [
+        "DifferentialEquations.jl",
+        "DataFrames.jl"
+      ],
+      "use_cases": [
+        "scientific",
+        "simulation",
+        "numerical"
+      ]
+    },
+    {
+      "name": "Scala",
+      "paradigm": [
+        "distributed-data",
+        "jvm"
+      ],
+      "strengths": [
+        "distributed-processing",
+        "type-safety"
+      ],
+      "frameworks": [
+        "Apache Spark",
+        "Akka"
+      ],
+      "use_cases": [
+        "big-data",
+        "distributed"
+      ]
+    },
+    {
+      "name": "C#",
+      "paradigm": [
+        "application",
+        "game"
+      ],
+      "strengths": [
+        "tooling",
+        "cross-platform",
+        "game-development"
+      ],
+      "frameworks": [
+        ".NET",
+        "Unity"
+      ],
+      "use_cases": [
+        "game",
+        "enterprise",
+        "desktop"
+      ]
+    },
+    {
+      "name": "GDScript",
+      "paradigm": [
+        "game"
+      ],
+      "strengths": [
+        "godot-native",
+        "rapid-prototyping"
+      ],
+      "frameworks": [
+        "Godot"
+      ],
+      "use_cases": [
+        "game",
+        "interactive"
+      ]
+    },
+    {
+      "name": "Lua",
+      "paradigm": [
+        "embedded-scripting",
+        "game"
+      ],
+      "strengths": [
+        "embeddability",
+        "small-runtime"
+      ],
+      "frameworks": [
+        "LÖVE",
+        "OpenResty"
+      ],
+      "use_cases": [
+        "game",
+        "scripting",
+        "embedded"
+      ]
+    }
+  ]
+}
