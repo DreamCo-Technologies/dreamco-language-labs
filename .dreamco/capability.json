@@ -5,9 +5,9 @@
   "name": "dreamco-language-labs",
   "capability_id": "dreamco.language_labs",
   "domain": "language_tooling",
-  "summary": "Programming-language experiments, compiler/tooling research, and language-specific workflows.",
-  "status": "catalogued",
-  "implementation_status": "not_verified",
+  "summary": "Bounded arithmetic expression evaluation and curated programming-language catalog with heuristic candidate recommendations.",
+  "status": "implemented",
+  "implementation_status": "implemented_unverified",
   "integration": {
     "orchestrator": "DreamCo-Technologies/Dreamcobots",
     "orchestrator_component": "Buddy OS / CommandCore",
@@ -16,14 +16,22 @@
     "routing_contract": "dreamco.specialist_task.v1",
     "result_contract": "dreamco.specialist_result.v1",
     "contract_status": "pending",
-    "entrypoints": [],
-    "supported_operations": []
+    "entrypoints": [
+      "dreamco_language_labs.evaluate",
+      "dreamco_language_labs.load_languages",
+      "dreamco_language_labs.recommend_language"
+    ],
+    "supported_operations": [
+      "bounded_arithmetic_expression_evaluation",
+      "language_catalog_lookup",
+      "heuristic_language_recommendation"
+    ]
   },
   "capabilities": [
     {
       "id": "dreamco.language_labs",
-      "description": "Programming-language experiments, compiler/tooling research, and language-specific workflows.",
-      "status": "catalogued",
+      "description": "Curated language metadata and bounded arithmetic expression evaluation for local learning and candidate routing.",
+      "status": "implemented",
       "evidence_refs": []
     }
   ],
@@ -40,5 +48,5 @@
     "benchmarks": [],
     "last_verified_commit": null
   },
-  "notes": "Manifest-only federation scaffold. This file does not claim that executable code, provider adapters, runtime endpoints, tests, or production capability are present. Buddy remains the sole orchestrator; implementation and contract tests must be added before routing."
+  "notes": "A bounded arithmetic expression evaluator, curated language catalog, and heuristic candidate recommender are implemented. Recommendations are candidates, not benchmark rankings. This repository does not execute arbitrary code, install toolchains, or dispatch tasks; runtime verification remains false."
 }
