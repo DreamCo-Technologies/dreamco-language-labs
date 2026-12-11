@@ -22,6 +22,21 @@ class VCLogSubmissionTests(unittest.TestCase):
         )
         self.assertEqual(json.loads(result.stdout), expected)
 
+    def test_non_ascii_required_fields_and_unsafe_numbers_are_rejected(self):
+        source = (
+            '{"event_id":"x\\u0001","timestamp":"t","event_type":"create"}\\n'
+            '{"event_id":"x","timestamp":"t","event_type":"create","count":9007199254740992}'
+        )
+        result = subprocess.run(
+            [sys.executable, str(SUBMISSION / "main.py")],
+            input=source, text=True, capture_output=True, check=True,
+        )
+        payload = json.loads(result.stdout)
+        self.assertEqual([row["error"] for row in payload["malformed"]], [
+            "required_fields_must_be_nonempty_ascii_strings",
+            "optional_fields_must_be_scalar",
+        ])
+
     def test_nested_optional_values_fail_with_stable_error(self):
         result = subprocess.run(
             [sys.executable, str(SUBMISSION / "main.py")],
@@ -38,3 +53,15 @@ class VCLogSubmissionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_non_ascii_required_fields_and_unsafe_numbers_are_rejected(self):
+        result = self.run_payload(
+            '{"event_id":"x\\\\u0001","timestamp":"t","event_type":"create"}\n'
+            '{"event_id":"x","timestamp":"t","event_type":"create","count":9007199254740992}'
+        )
+        payload = json.loads(result.stdout)
+        self.assertEqual([row["error"] for row in payload["malformed"]], [
+            "required_fields_must_be_nonempty_ascii_strings",
+            "optional_fields_must_be_scalar",
+        ])
