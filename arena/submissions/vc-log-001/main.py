@@ -14,9 +14,12 @@ def ascii_strip(value: str) -> str:
 
 
 def is_scalar(value: Any) -> bool:
-    if value is None or isinstance(value, (str, bool, int)):
+    max_safe_number = 9_007_199_254_740_991
+    if value is None or isinstance(value, (str, bool)):
         return True
-    return isinstance(value, float) and math.isfinite(value)
+    if isinstance(value, int):
+        return abs(value) <= max_safe_number
+    return isinstance(value, float) and math.isfinite(value) and abs(value) <= max_safe_number
 
 
 def reject_constant(_value: str):
@@ -55,6 +58,7 @@ def normalize_event_lines(lines: list[str]) -> dict[str, Any]:
             not isinstance(value, str)
             or not ascii_strip(value)
             or not ascii_strip(value).isascii()
+            or any(ord(character) < 0x20 or ord(character) == 0x7f for character in ascii_strip(value))
             for value in required
         ):
             malformed.append({
