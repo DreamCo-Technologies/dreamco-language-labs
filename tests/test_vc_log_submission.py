@@ -36,7 +36,8 @@ class VCLogSubmissionTests(unittest.TestCase):
         result = subprocess.run([sys.executable, str(SUBMISSION / "main.py")], input=payload, text=True, capture_output=True)
         self.assertEqual(result.returncode, 2)
         self.assertEqual(result.stdout, "")
-\n    def test_mixed_fixture_matches_canonical_output(self):
+
+    def test_mixed_fixture_matches_canonical_output(self):
         source = (SUBMISSION / "fixture.jsonl").read_text(encoding="utf-8")
         expected = json.loads((SUBMISSION / "expected.json").read_text(encoding="utf-8"))
         self.assertEqual(json.loads(self.run_payload(source).stdout), expected)
