@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.1",
+  "repository": "DreamCo-Technologies/dreamco-language-labs",
+  "capability_domain": "Curated programming-language catalog, heuristic language recommendations, and bounded arithmetic expression evaluation.",
+  "implementation_language": "python",
+  "version": "0.2.0",
+  "status": "implemented_unverified",
+  "readiness": "review_pending",
+  "entrypoints": [
+    "dreamco_language_labs.evaluate",
+    "dreamco_language_labs.load_languages",
+    "dreamco_language_labs.recommend_language"
+  ],
+  "capability_ids": [
+    "dreamco.language_labs"
+  ],
+  "implemented_capabilities": [
+    "Bounded arithmetic expression evaluation using an AST allowlist",
+    "Curated language metadata catalog",
+    "Heuristic task-to-language candidate recommendations",
+    "Read-only toolchain presence checks"
+  ],
+  "buddy_integration": {
+    "discovery": "read-only manifest discovery; do not execute repository code during discovery",
+    "credentials": "none required for local tests",
+    "execution_mode": "explicit opt-in; no arbitrary code execution, toolchain install, or production writes",
+    "adapter_available": false
+  },
+  "validation": {
+    "build_system": "Python package",
+    "test_runner": "unittest",
+    "unit_tests": "defined; exact-head CI verification required",
+    "security_posture": "least-privilege GitHub Actions token; no secrets in CI",
+    "promotion_requires": [
+      "passing exact-head CI",
+      "domain owner review",
+      "measured evidence before benchmark-ranking claims",
+      "approved immutable commit SHA"
+    ]
+  }
+}
