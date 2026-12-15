@@ -5,7 +5,7 @@
   "entrypoint": "main.py",
   "build_command": "python3 -m py_compile main.py",
   "run_command": "python3 main.py",
-  "stdin": "UTF-8 JSON Lines; timestamps must be valid UTC values in exact YYYY-MM-DDTHH:MM:SS.ffffffZ form; max line 65,536 bytes, total input 16,777,216 bytes, and 100,000 lines.",
+  "stdin": "UTF-8 JSON Lines; timestamps must be valid UTC values in exact YYYY-MM-DDTHH:MM:SS.ffffffZ form; equal-timestamp duplicates are resolved by lexicographically greatest canonical JSON record independent of input order; max line 65,536 bytes, total input 16,777,216 bytes, and 100,000 lines.",
   "stdout": "Canonical JSON object with records, malformed line/error-code entries, and duplicate_ids_resolved.",
   "expected_output": {
     "duplicate_ids_resolved": 4,
