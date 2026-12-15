@@ -47,7 +47,7 @@ def reject_constant(_value: str):
 
 
 def normalize_event_lines(lines: list[str]) -> dict[str, Any]:
-    accepted: dict[str, dict[str, Any]] = {}
+    accepted: dict[str, tuple[dict[str, Any], str]] = {}
     malformed: list[dict[str, Any]] = []
     valid_count = 0
 
@@ -100,11 +100,21 @@ def normalize_event_lines(lines: list[str]) -> dict[str, Any]:
             continue
         normalized.update(event_id=event_id, timestamp=timestamp, event_type=event_type)
         valid_count += 1
+        canonical_json = json.dumps(
+            normalized, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+        )
         previous = accepted.get(event_id)
-        if previous is None or timestamp > previous["timestamp"]:
-            accepted[event_id] = normalized
+        if (
+            previous is None
+            or timestamp > previous[0]["timestamp"]
+            or (timestamp == previous[0]["timestamp"] and canonical_json > previous[1])
+        ):
+            accepted[event_id] = (normalized, canonical_json)
 
-    records = sorted(accepted.values(), key=lambda row: (row["timestamp"], row["event_id"]))
+    records = sorted(
+        (item[0] for item in accepted.values()),
+        key=lambda row: (row["timestamp"], row["event_id"]),
+    )
     return {
         "records": records,
         "malformed": malformed,
